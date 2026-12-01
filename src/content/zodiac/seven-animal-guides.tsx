@@ -117,8 +117,9 @@ function animalLink(slug: string, label: string) {
 const OX_YEARS = [1937, 1949, 1961, 1973, 1985, 1997, 2009, 2021];
 
 const ox: Guide = {
-  title: "Year of the Ox: Years List, Ages & Why 2027 Is a Clash Year",
-  description: `Ox years: 1937, 1949, 1961, 1973, 1985, 1997, 2009, 2021; next is 2033 (from ${formatLongDate(d(2033).lunarNewYear)}). Exact dates, elements, ages in 2027, and the Ox–Goat clash.`,
+  title: "Year of the Ox Years List (1937–2033): Exact Dates & Ages",
+  description:
+    "Every Year of the Ox from 1937 to 2033 with exact Lunar New Year and Li Chun dates, Jan/Feb birth cutoffs, five elements, 2027 ages, and the Goat clash.",
   directAnswer: `Ox years are 1937, 1949, 1961, 1973, 1985, 1997, 2009, and 2021; the next Year of the Ox is 2033, a Water Ox year starting ${formatLongDate(d(2033).lunarNewYear)}. The most recent, a Metal Ox (Xin-Chou, 辛丑) year, ran from ${span(2021)}. The Ox is the second sign and corresponds to the Chou (丑) Earthly Branch, Yin Earth at the end of winter.`,
   sections: [
     {
@@ -232,8 +233,9 @@ const ox: Guide = {
 const RABBIT_YEARS = [1939, 1951, 1963, 1975, 1987, 1999, 2011, 2023];
 
 const rabbit: Guide = {
-  title: "Year of the Rabbit: Years List, Ages, Traits & 2027 Outlook",
-  description: `Rabbit years: 1939, 1951, 1963, 1975, 1987, 1999, 2011, 2023; next is 2035. Exact dates, elements, ages in 2027, and why the Goat year suits the Rabbit.`,
+  title: "Year of the Rabbit Years List (1939–2035): Exact Dates & Ages",
+  description:
+    "Every Year of the Rabbit from 1939 to 2035 with exact Lunar New Year and Li Chun dates, Jan/Feb birth cutoffs, five elements, 2027 ages, and compatibility.",
   directAnswer: `Rabbit years are 1939, 1951, 1963, 1975, 1987, 1999, 2011, and 2023; the next Year of the Rabbit is 2035, a Wood Rabbit year starting ${formatLongDate(d(2035).lunarNewYear)}. The most recent, a Water Rabbit (Gui-Mao, 癸卯) year, ran from ${span(2023)}. The Rabbit is the fourth sign and corresponds to the Mao (卯) Earthly Branch, pure Yin Wood in mid-spring.`,
   sections: [
     {
@@ -344,8 +346,9 @@ const rabbit: Guide = {
 const SNAKE_YEARS = [1941, 1953, 1965, 1977, 1989, 2001, 2013, 2025];
 
 const snake: Guide = {
-  title: "Year of the Snake: Years List (1941–2037), Ages & Traits",
-  description: `2025 was the Wood Snake year (${formatLongDate(d(2025).lunarNewYear)} to ${formatLongDate(d(2025).lastDay)}). All Snake years 1941–2037 with dates, elements, ages in 2027, and compatibility.`,
+  title: "Year of the Snake Years List (1941–2037): Exact Dates & Ages",
+  description:
+    "Every Year of the Snake from 1941 to 2037 with exact Lunar New Year and Li Chun dates, Jan/Feb birth cutoffs, five elements, 2027 ages, and compatibility.",
   directAnswer: `Snake years are 1941, 1953, 1965, 1977, 1989, 2001, 2013, and 2025; the next Year of the Snake is 2037. The most recent, a Wood Snake (Yi-Si, 乙巳) year, ran from ${span(2025)}; the Fire Horse year followed. The Snake is the sixth sign and corresponds to the Si (巳) Earthly Branch, Fire at the start of summer.`,
   sections: [
     {
@@ -675,8 +678,9 @@ const rooster: Guide = {
 const DOG_YEARS = [1934, 1946, 1958, 1970, 1982, 1994, 2006, 2018];
 
 const dog: Guide = {
-  title: "Year of the Dog: Years List, Ages, Traits & 2027 Outlook",
-  description: `Dog years: 1946, 1958, 1970, 1982, 1994, 2006, 2018; next is 2030 (from ${formatLongDate(d(2030).lunarNewYear)}). Exact dates, elements, ages in 2027, and the Goat-year punishment.`,
+  title: "Year of the Dog Years List (1946–2030): Exact Dates & Ages",
+  description:
+    "Every Year of the Dog from 1946 to 2030 with exact Lunar New Year and Li Chun dates, Jan/Feb birth cutoffs, five elements, 2027 ages, and 2027 Goat outlook.",
   directAnswer: `Dog years are 1934, 1946, 1958, 1970, 1982, 1994, 2006, and 2018; the next Year of the Dog is 2030, a Metal Dog year starting ${formatLongDate(d(2030).lunarNewYear)}. The most recent, an Earth Dog (Wu-Xu, 戊戌) year, ran from ${span(2018)}. The Dog is the eleventh sign and corresponds to the Xu (戌) Earthly Branch, Yang Earth in late autumn.`,
   sections: [
     {
@@ -784,8 +788,9 @@ const dog: Guide = {
 const PIG_YEARS = [1935, 1947, 1959, 1971, 1983, 1995, 2007, 2019];
 
 const pig: Guide = {
-  title: "Year of the Pig (Boar): Years List, Ages & 2027 Outlook",
-  description: `Pig years: 1947, 1959, 1971, 1983, 1995, 2007, 2019; next is 2031 (from ${formatLongDate(d(2031).lunarNewYear)}). Exact dates, elements, ages in 2027, and compatibility.`,
+  title: "Year of the Pig Years List (1947–2031): Exact Dates & Ages",
+  description:
+    "Every Year of the Pig (Boar) from 1947 to 2031 with exact Lunar New Year and Li Chun dates, Jan/Feb cutoffs, five elements, 2027 ages, and compatibility.",
   directAnswer: `Pig years are 1935, 1947, 1959, 1971, 1983, 1995, 2007, and 2019; the next Year of the Pig is 2031, a Metal Pig year starting ${formatLongDate(d(2031).lunarNewYear)}. The most recent, an Earth Pig (Ji-Hai, 己亥) year, ran from ${span(2019)}. The Pig, also called the Boar, is the twelfth sign and corresponds to the Hai (亥) Earthly Branch, Water at the start of winter.`,
   sections: [
     {
