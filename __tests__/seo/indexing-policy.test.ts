@@ -124,8 +124,8 @@ describe("indexing policy", () => {
       (page) => page.path === "/blog/chinese-zodiac-compatibility-chart"
     );
 
-    expect(dragon?.title).toBe("Year of the Dragon Years List (1940–2036): Next Is 2036");
-    expect(dragon?.description).toMatch(/^The next Year of the Dragon starts January 28, 2036/);
+    expect(dragon?.title).toBe("Year of the Dragon Years List (1940–2036) & Exact Dates");
+    expect(dragon?.description).toMatch(/^Every Dragon year from 1940 to 2036 with exact Lunar New Year/);
     expect(dragon?.data.directAnswer).toMatch(
       /^Dragon years are 1940, 1952, 1964, 1976, 1988, 2000, 2012, and 2024;/
     );
