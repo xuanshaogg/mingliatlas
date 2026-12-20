@@ -116,10 +116,16 @@ const searchIntentLinks = [
       "Find the 12 animal signs, year boundaries, elements, and the 2026 Fire Horse context.",
   },
   {
+    title: "2027 Chinese zodiac forecast",
+    href: "/chinese-zodiac/2027-forecast",
+    description:
+      "Year of the Fire Goat dates, Tai Sui clash signs, and 2027 outlook for all 12 signs.",
+  },
+  {
     title: "Year of the Dragon",
     href: "/chinese-zodiac/dragon",
     description:
-      "Check Dragon years, personality, compatibility, Five Element types, and 2026 guidance.",
+      "Check Dragon years, personality, compatibility, Five Element types, and 2026–2027 ages and guidance.",
   },
   {
     title: "Chinese zodiac compatibility chart",

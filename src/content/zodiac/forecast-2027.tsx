@@ -132,6 +132,30 @@ export const forecast2027Sections: KnowledgePageProps["sections"] = [
           </Link>{" "}
           for every Goat year, element type, and the 2027 age table.
         </p>
+        <div className="mt-5 rounded-xl border border-ink-200 bg-white/70 p-4 dark:border-white/10 dark:bg-white/5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wide text-ink-600 dark:text-ink-300">
+            <span>Jump to your 2027 sign</span>
+            <span className="flex flex-wrap gap-3 normal-case tracking-normal">
+              <a href="#all-12-signs-2027" className={linkClass}>
+                All 12 signs table
+              </a>
+              <a href="#tai-sui-2027" className={linkClass}>
+                Tai Sui clash signs
+              </a>
+            </span>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {SIGN_NOTES.map((sign) => (
+              <a
+                key={sign.slug}
+                href={`#sign-${sign.slug}`}
+                className="rounded-full border border-ink-200 bg-white px-3 py-1 text-xs font-medium text-ink-900 transition hover:border-brand-primary hover:text-brand-primary dark:border-white/15 dark:bg-ink-900 dark:text-paper dark:hover:border-gold-300 dark:hover:text-gold-300"
+              >
+                {sign.animal}
+              </a>
+            ))}
+          </div>
+        </div>
       </>
     ),
     stats: [
@@ -152,7 +176,7 @@ export const forecast2027Sections: KnowledgePageProps["sections"] = [
           </Link>
           .
         </p>
-        <div className="overflow-x-auto" role="region" aria-label="2027 zodiac forecast by sign" tabIndex={0}>
+        <div id="all-12-signs-2027" className="scroll-mt-28 overflow-x-auto" role="region" aria-label="2027 zodiac forecast by sign" tabIndex={0}>
           <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
             <caption className="text-left">How each sign&rsquo;s branch relates to the 2027 Wei branch</caption>
             <thead>
@@ -165,7 +189,7 @@ export const forecast2027Sections: KnowledgePageProps["sections"] = [
             </thead>
             <tbody className="divide-ink-200 divide-y dark:divide-white/10">
               {SIGN_NOTES.map((sign) => (
-                <tr key={sign.slug}>
+                <tr key={sign.slug} id={`sign-${sign.slug}`} className="scroll-mt-28">
                   <th scope="row" className="py-3 pr-4 align-top font-normal">
                     <Link href={`/chinese-zodiac/${sign.slug}`} className={linkClass}>
                       {sign.animal}
@@ -186,24 +210,47 @@ export const forecast2027Sections: KnowledgePageProps["sections"] = [
     heading: "Which signs clash with Tai Sui in 2027?",
     content: (
       <>
-        <p>
+        <p id="tai-sui-2027" className="scroll-mt-28">
           Almanacs call the year branch Tai Sui (太岁), and list the signs whose branch meets it in a
           strong pattern as &ldquo;offending Tai Sui&rdquo; (犯太岁). For a Wei year the usual list
           is:
         </p>
         <ul className="list-disc space-y-2 pl-6">
           <li>
-            <strong>Goat:</strong> the year of its own branch (值太岁, ben ming nian).
+            <strong>
+              <Link href="/chinese-zodiac/goat" className={linkClass}>
+                Goat
+              </Link>
+              :
+            </strong>{" "}
+            the year of its own branch (值太岁, ben ming nian).
           </li>
           <li>
-            <strong>Ox:</strong> the direct Chou-Wei clash (冲太岁), traditionally the strongest
-            pattern.
+            <strong>
+              <Link href="/chinese-zodiac/ox" className={linkClass}>
+                Ox
+              </Link>
+              :
+            </strong>{" "}
+            the direct Chou-Wei clash (冲太岁), traditionally the strongest pattern.
           </li>
           <li>
-            <strong>Dog:</strong> the Chou-Xu-Wei punishment group (刑太岁).
+            <strong>
+              <Link href="/chinese-zodiac/dog" className={linkClass}>
+                Dog
+              </Link>
+              :
+            </strong>{" "}
+            the Chou-Xu-Wei punishment group (刑太岁).
           </li>
           <li>
-            <strong>Rat:</strong> the Zi-Wei six-harm pair (害太岁).
+            <strong>
+              <Link href="/chinese-zodiac/rat" className={linkClass}>
+                Rat
+              </Link>
+              :
+            </strong>{" "}
+            the Zi-Wei six-harm pair (害太岁).
           </li>
         </ul>
         <p>

@@ -22,23 +22,29 @@ export function AgeTable({
   animal,
   years,
   ageYear,
+  secondaryAgeYear,
 }: {
   id: string;
   animal: string;
   years: number[];
   ageYear: number;
+  secondaryAgeYear?: number;
 }) {
+  const yearLabel = secondaryAgeYear ? `${ageYear} and ${secondaryAgeYear}` : `${ageYear}`;
   return (
-    <div className="overflow-x-auto" role="region" aria-label={`${animal} birth years and ages in ${ageYear}`} tabIndex={0}>
+    <div className="overflow-x-auto" role="region" aria-label={`${animal} birth years and ages in ${yearLabel}`} tabIndex={0}>
       <table id={id} className="w-full border-collapse text-sm">
         <caption className="text-left">
-          {animal} birth year, element, and age reached on the {ageYear} birthday
+          {animal} birth year, element, and age reached on the {yearLabel} birthday
         </caption>
         <thead>
           <tr>
             <th scope="col" className="py-2 text-left">Birth year</th>
             <th scope="col" className="py-2 text-left">Element type</th>
             <th scope="col" className="py-2 text-left">Turns in {ageYear}</th>
+            {secondaryAgeYear ? (
+              <th scope="col" className="py-2 text-left">Turns in {secondaryAgeYear}</th>
+            ) : null}
           </tr>
         </thead>
         <tbody>
@@ -51,6 +57,11 @@ export function AgeTable({
                   {dates.element} {animal} ({dates.pinyin}, {dates.ganZhi})
                 </td>
                 <td className="py-2">{year > ageYear ? "Not yet born" : ageYear - year}</td>
+                {secondaryAgeYear ? (
+                  <td className="py-2">
+                    {year > secondaryAgeYear ? "Not yet born" : secondaryAgeYear - year}
+                  </td>
+                ) : null}
               </tr>
             );
           })}
@@ -61,12 +72,13 @@ export function AgeTable({
 }
 
 export const horseGoatTitleOverrides: Record<string, string> = {
-  horse: "Year of the Horse: 2026 Fire Horse Dates, Years List & Ages",
+  horse: "Year of the Horse Years List (1942–2038): Fire Horse Dates & 2027 Ages",
   goat: "Year of the Goat (Sheep) 2027: Dates, Years List & Ages",
 };
 
 export const horseGoatDescriptionOverrides: Record<string, string> = {
-  horse: `2026 is the Year of the Fire Horse, from ${formatLongDate(horse2026.lunarNewYear)} to ${formatLongDate(horse2026.lastDay)}. All Horse years 1942–2038, element types, ages, and compatibility.`,
+  horse:
+    "Every Horse year from 1942 to 2038 with exact 2026 Fire Horse start and end dates, what comes next in 2027, Jan/Feb cutoffs, 2026–2027 ages, and compatibility.",
   goat: `The next Year of the Goat (also called Sheep or Ram) starts ${formatLongDate(goat2027.lunarNewYear)}: a Fire Goat year. All Goat years 1943–2039 with dates, elements, and ages.`,
 };
 
@@ -76,6 +88,10 @@ export const horseGoatDirectAnswerOverrides: Record<string, string> = {
 };
 
 export const horseGoatDateModified = "2026-11-17";
+export const horseGoatDateModifiedBySlug: Record<string, string> = {
+  horse: "2026-12-20",
+  goat: "2026-11-17",
+};
 
 export const horseGoatSections: Record<string, KnowledgePageProps["sections"]> = {
   horse: [
@@ -99,7 +115,7 @@ export const horseGoatSections: Record<string, KnowledgePageProps["sections"]> =
           </p>
           <p>
             <a href="#horse-age-table" className={linkClass}>
-              Check Horse birth years, element types, and ages in 2026
+              Check Horse birth years, element types, and ages in 2026 and 2027
             </a>{" "}
             in the table further down.
           </p>
@@ -143,15 +159,37 @@ export const horseGoatSections: Record<string, KnowledgePageProps["sections"]> =
             </Link>{" "}
             covers how the Fire Horse year is read for all 12 signs.
           </p>
+          <p>
+            The 2026 Fire Horse year ends on {formatLongDate(horse2026.lastDay)} in the lunar
+            calendar (China Standard Time); Bazi schools that follow Li Chun switch the year pillar
+            to Ding-Wei on {formatLongDate(goat2027.liChun)}. What comes after the Year of the Fire
+            Horse is the 2027{" "}
+            <Link href="/chinese-zodiac/goat" className={linkClass}>
+              Year of the Fire Goat
+            </Link>{" "}
+            (Ding-Wei, 丁未), starting {formatLongDate(goat2027.lunarNewYear)}. Because Wu and Wei
+            form a six combination, that transition is traditionally read as a smoother hand-over;
+            see the{" "}
+            <Link href="/chinese-zodiac/2027-forecast" className={linkClass}>
+              2027 Chinese zodiac forecast
+            </Link>{" "}
+            for all 12 signs.
+          </p>
           <h3 id="horse-age-table" className="scroll-mt-28">
-            Horse year age chart: ages reached in 2026
+            Horse year age chart: ages reached in 2026 and 2027
           </h3>
           <p>
-            Subtract the birth year from 2026 to find the age reached on the 2026 birthday; before
-            the birthday, subtract one more. This is birthday-based age, not traditional nominal
-            age (sui).
+            Subtract the birth year from 2026 or 2027 to find the age reached on that year&rsquo;s
+            birthday; before the birthday, subtract one more. Babies born during the 2026 Fire Horse
+            year turn 1 in 2027. This is birthday-based age, not traditional nominal age (sui).
           </p>
-          <AgeTable id="horse-ages" animal="Horse" years={HORSE_YEARS} ageYear={2026} />
+          <AgeTable
+            id="horse-ages"
+            animal="Horse"
+            years={HORSE_YEARS}
+            ageYear={2026}
+            secondaryAgeYear={2027}
+          />
         </>
       ),
       stats: [
@@ -333,9 +371,13 @@ export const horseGoatFaqs: Record<string, FAQ[]> = {
         "Horse years are 1942, 1954, 1966, 1978, 1990, 2002, 2014, and 2026, and the next is 2038. Each one pairs the Wu branch with a different element: Water (1942, 2002), Wood (1954, 2014), Fire (1966, 2026), Earth (1978, 2038), and Metal (1990).",
     },
     {
-      question: "How old are people born in a Horse year in 2026?",
+      question: "How old are people born in a Horse year in 2026 and 2027?",
       answer:
-        "People born in 2014, 2002, 1990, 1978, 1966, 1954, and 1942 turn 12, 24, 36, 48, 60, 72, and 84 on their 2026 birthday. Before the birthday they are one year younger. This is birthday-based age, not nominal age.",
+        "People born in 2026, 2014, 2002, 1990, 1978, 1966, 1954, and 1942 turn 0, 12, 24, 36, 48, 60, 72, and 84 on their 2026 birthday, and turn 1, 13, 25, 37, 49, 61, 73, and 85 on their 2027 birthday. Before the birthday they are one year younger. This is birthday-based age, not nominal age (sui).",
+    },
+    {
+      question: "When does the 2026 Fire Horse year end, and what comes next?",
+      answer: `The 2026 Fire Horse year ends on ${formatLongDate(horse2026.lastDay)} in the popular lunar calendar (China Standard Time); Li Chun-based Bazi charts switch the year pillar to Ding-Wei on ${formatLongDate(goat2027.liChun)}. It is followed by the 2027 Year of the Fire Goat (Ding-Wei, 丁未), which starts on ${formatLongDate(goat2027.lunarNewYear)}.`,
     },
     {
       question: "When is the next Year of the Horse after 2026?",

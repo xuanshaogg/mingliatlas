@@ -129,7 +129,23 @@ describe("indexing policy", () => {
     expect(dragon?.data.directAnswer).toMatch(
       /^Dragon years are 1940, 1952, 1964, 1976, 1988, 2000, 2012, and 2024;/
     );
-    expect(dragon?.data.schema.dateModified).toBe("2026-11-07");
+    expect(dragon?.data.schema.dateModified).toBe("2026-12-20");
+
+    const horse = allZodiacPages.find((page) => page.path === "/chinese-zodiac/horse");
+    expect(horse?.title).toBe(
+      "Year of the Horse Years List (1942–2038): Fire Horse Dates & 2027 Ages"
+    );
+    expect(horse?.description).toContain("2026–2027 ages");
+    expect(horse?.data.schema.dateModified).toBe("2026-12-20");
+
+    const forecast2027 = allZodiacPages.find(
+      (page) => page.path === "/chinese-zodiac/2027-forecast"
+    );
+    expect(forecast2027?.title).toBe(
+      "2027 Chinese Zodiac Forecast: Year of the Fire Goat (All 12 Signs)"
+    );
+    expect(forecast2027?.data.schema.dateModified).toBe("2026-12-20");
+    expect(forecast2027?.data.cta.placement).toBe("after-first-section");
 
     expect(dayMaster?.title).toBe("Bazi Day Master Is the Day Stem: Meaning & Sources");
     expect(dayMaster?.data.directAnswer).toMatch(
