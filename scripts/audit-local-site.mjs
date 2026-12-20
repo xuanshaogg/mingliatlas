@@ -108,7 +108,7 @@ const htmlPages = [
   {
     path: "/ziwei",
     expectedTitle: "Ziwei",
-    expectedH1: "Ziwei Doushu (Zi Wei Dou Shu): Purple Star Astrology",
+    expectedH1: "Ziwei Doushu: Purple Star Astrology Guide",
     minJsonLd: 3,
   },
   {

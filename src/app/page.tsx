@@ -98,10 +98,16 @@ const toolPaths = [
 
 const searchIntentLinks = [
   {
-    title: "Free Bazi calculator",
+    title: "Mingli Bazi calculator",
     href: "/tools/bazi-calculator",
     description:
       "Generate Four Pillars, Day Master, Ten Gods, hidden stems, and Five Element balance.",
+  },
+  {
+    title: "What is Bazi? (Four Pillars guide)",
+    href: "/bazi/what-is-bazi",
+    description:
+      "Understand how Bazi (Four Pillars of Destiny) maps birth year, month, day, and hour into eight characters.",
   },
   {
     title: "Five Elements explained",

@@ -147,6 +147,17 @@ describe("indexing policy", () => {
     expect(forecast2027?.data.schema.dateModified).toBe("2026-12-20");
     expect(forecast2027?.data.cta.placement).toBe("after-first-section");
 
+    const monkey = allZodiacPages.find((page) => page.path === "/chinese-zodiac/monkey");
+    expect(monkey?.title).toBe("Year of the Monkey Years List (1932–2028): Exact Dates & Ages");
+    expect(monkey?.description).toMatch(/^Every Year of the Monkey from 1932 to 2028/);
+
+    const rooster = allZodiacPages.find((page) => page.path === "/chinese-zodiac/rooster");
+    expect(rooster?.title).toBe("Year of the Rooster Years List (1933–2029): Exact Dates & Ages");
+    expect(rooster?.description).toMatch(/^Every Year of the Rooster from 1933 to 2029/);
+
+    const ziwei = allZiweiPages.find((page) => page.path === "/ziwei");
+    expect(ziwei?.title).toBe("Ziwei Doushu: Purple Star Astrology Guide");
+
     expect(dayMaster?.title).toBe("Bazi Day Master Is the Day Stem: Meaning & Sources");
     expect(dayMaster?.data.directAnswer).toMatch(
       /^Yes\. In Bazi, the Day Master is the heavenly stem/
