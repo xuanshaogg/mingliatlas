@@ -4,7 +4,8 @@ import type { FAQ } from "@/components/shared/FAQSection";
 import ZodiacYearDatesTable from "@/components/shared/ZodiacYearDatesTable";
 import { branchFacts, hiddenStemsText, relationTo, relationships } from "./branch-facts";
 import {
-  horseGoatDateModified,
+  AgeTable,
+  horseGoatDateModifiedBySlug,
   horseGoatDescriptionOverrides,
   horseGoatDirectAnswerOverrides,
   horseGoatFaqs,
@@ -353,13 +354,16 @@ function cta(
   };
 }
 
+const RAT_YEARS = [2020, 2008, 1996, 1984, 1972, 1960, 1948];
+const TIGER_YEARS = [2022, 2010, 1998, 1986, 1974, 1962, 1950];
+
 const animalFaqs: Partial<Record<string, FAQ[]>> = {
   ...horseGoatFaqs,
   ...sevenAnimalFaqs,
   dragon: [
     {
-      question: "How old are people born in a Dragon year in 2026?",
-      answer: "People born in the Gregorian years 2024, 2012, 2000, 1988, 1976, 1964, 1952, and 1940 turn 2, 14, 26, 38, 50, 62, 74, and 86 in 2026. Before their birthday they are one year younger. These are birthday-based ages, not traditional nominal age. A Dragon lunar year extends into the following Gregorian year, so use the actual birth year for age and the exact Lunar New Year dates for the animal sign.",
+      question: "How old are people born in a Dragon year in 2026 and 2027?",
+      answer: "People born in the Gregorian years 2024, 2012, 2000, 1988, 1976, 1964, 1952, and 1940 turn 2, 14, 26, 38, 50, 62, 74, and 86 on their 2026 birthday, and turn 3, 15, 27, 39, 51, 63, 75, and 87 on their 2027 birthday. Before their birthday they are one year younger. These are birthday-based ages, not traditional nominal age (sui). A Dragon lunar year extends into the following Gregorian year, so use the actual birth year for age and the exact Lunar New Year dates for the animal sign.",
     },
     {
       question: "Is 2026 the Year of the Dragon?",
@@ -459,6 +463,11 @@ const animalFaqs: Partial<Record<string, FAQ[]>> = {
       answer:
         "Rats traditionally thrive in roles requiring quick adaptation, communication, and strategic thinking: research, finance, journalism, sales, and information-driven fields. The Zi branch's Yang Water energy supports flow and adaptability, but as always, a full Bazi chart provides more accurate career guidance than the year animal alone.",
     },
+    {
+      question: "How old are people born in a Rat year in 2027?",
+      answer:
+        "People born in 2020, 2008, 1996, 1984, 1972, 1960, and 1948 turn 7, 19, 31, 43, 55, 67, and 79 on their 2027 birthday. Before their birthday they are one year younger. This is birthday-based age, not traditional nominal age (sui).",
+    },
   ],
   tiger: [
     {
@@ -490,6 +499,11 @@ const animalFaqs: Partial<Record<string, FAQ[]>> = {
       question: "What career paths suit Tiger zodiac people?",
       answer:
         "Tigers traditionally thrive in roles requiring initiative and visible action: entrepreneurship, military or law enforcement, advocacy, sports, and any field where independent decision-making is rewarded. The Yang Wood energy supports growth-oriented and pioneering work — but as always, the full Bazi chart provides clearer career direction than the year animal alone.",
+    },
+    {
+      question: "How old are people born in a Tiger year in 2027?",
+      answer:
+        "People born in 2022, 2010, 1998, 1986, 1974, 1962, and 1950 turn 5, 17, 29, 41, 53, 65, and 77 on their 2027 birthday. Before their birthday they are one year younger. This is birthday-based age, not traditional nominal age (sui).",
     },
   ],
 };
@@ -1033,6 +1047,12 @@ const animalSections: Partial<Record<string, KnowledgePageProps["sections"]>> = 
             and a few days can shift your sign entirely.
           </p>
           <p>
+            <a href="#rat-age-table" className={linkClass}>
+              Check Rat birth years, element types, and ages in 2027
+            </a>{" "}
+            in the table further down.
+          </p>
+          <p>
             In the Earthly Branch system, the Rat corresponds to Zi (子), the first branch. Zi
             governs the 11pm–1am window and the north direction. It is the peak of Water energy in
             the 12-branch cycle — the winter solstice point, when yin is at its maximum and yang
@@ -1091,7 +1111,7 @@ const animalSections: Partial<Record<string, KnowledgePageProps["sections"]>> = 
       ],
     },
     {
-      heading: "Career, compatibility, and 2026 themes for Rat",
+      heading: "Career, compatibility, and 2026–2027 themes for Rat",
       content: (
         <>
           <p>
@@ -1116,6 +1136,25 @@ const animalSections: Partial<Record<string, KnowledgePageProps["sections"]>> = 
             uniformly difficult for Rat — it means the year brings movement, disruption of existing
             patterns, and the need to respond rather than initiate.
           </p>
+          <p>
+            For 2027 (Year of the Fire Goat, Ding-Wei), starting{" "}
+            {formatLongDate(getZodiacYearDates(2027).lunarNewYear)}, Rat meets the Zi-Wei six-harm
+            pair (害太岁), traditionally read as quieter friction around expectations and trust
+            rather than open conflict. See the{" "}
+            <Link href="/chinese-zodiac/2027-forecast" className={linkClass}>
+              2027 Chinese zodiac forecast
+            </Link>{" "}
+            for Tai Sui context and all 12 signs.
+          </p>
+          <h3 id="rat-age-table" className="scroll-mt-28">
+            Rat year age chart: ages reached in 2027
+          </h3>
+          <p>
+            Subtract the birth year from 2027 to find the age reached on the 2027 birthday; before
+            the birthday, subtract one more. This is birthday-based age, not traditional nominal
+            age (sui).
+          </p>
+          <AgeTable id="rat-ages" animal="Rat" years={RAT_YEARS} ageYear={2027} />
         </>
       ),
     },
@@ -1130,6 +1169,12 @@ const animalSections: Partial<Record<string, KnowledgePageProps["sections"]>> = 
             cycle repeats every 12 years. If you were born in January or early February, check the
             Lunar New Year boundary — the zodiac year boundary and the Bazi year boundary (Li Chun,
             around February 4th) do not always coincide.
+          </p>
+          <p>
+            <a href="#tiger-age-table" className={linkClass}>
+              Check Tiger birth years, element types, and ages in 2027
+            </a>{" "}
+            in the table further down.
           </p>
           <p>
             In the Earthly Branch system, the Tiger corresponds to Yin (寅), the third branch. Yin
@@ -1193,7 +1238,7 @@ const animalSections: Partial<Record<string, KnowledgePageProps["sections"]>> = 
       ],
     },
     {
-      heading: "Career, compatibility, and 2026 themes for Tiger",
+      heading: "Career, compatibility, and 2026–2027 themes for Tiger",
       content: (
         <>
           <p>
@@ -1218,6 +1263,25 @@ const animalSections: Partial<Record<string, KnowledgePageProps["sections"]>> = 
             that can amplify Fire energy in the chart. This tends to bring visibility, momentum, and
             the opportunity to act on plans that have been building.
           </p>
+          <p>
+            For 2027 (Year of the Fire Goat, Ding-Wei), starting{" "}
+            {formatLongDate(getZodiacYearDates(2027).lunarNewYear)}, Tiger has no direct clash or
+            combination with the Wei branch. After the faster pace of 2026&rsquo;s Fire triad, 2027
+            is traditionally read as a calmer consolidation year; see the{" "}
+            <Link href="/chinese-zodiac/2027-forecast" className={linkClass}>
+              2027 Chinese zodiac forecast
+            </Link>{" "}
+            for all 12 signs.
+          </p>
+          <h3 id="tiger-age-table" className="scroll-mt-28">
+            Tiger year age chart: ages reached in 2027
+          </h3>
+          <p>
+            Subtract the birth year from 2027 to find the age reached on the 2027 birthday; before
+            the birthday, subtract one more. This is birthday-based age, not traditional nominal
+            age (sui).
+          </p>
+          <AgeTable id="tiger-ages" animal="Tiger" years={TIGER_YEARS} ageYear={2027} />
         </>
       ),
     },
@@ -1234,7 +1298,7 @@ const animalSections: Partial<Record<string, KnowledgePageProps["sections"]>> = 
             boundary and the Bazi solar-term boundary do not always coincide, and a few days can
             shift your sign.
           </p>
-          <p><a href="#dragon-age-table" className={linkClass}>Check Dragon birth years and ages in 2026</a> using the birthday-based lookup below.</p>
+          <p><a href="#dragon-age-table" className={linkClass}>Check Dragon birth years and ages in 2026 and 2027</a> using the birthday-based lookup below.</p>
           <p>
             In the{" "}
             <Link href="/bazi/earthly-branches" className={linkClass}>
@@ -1309,7 +1373,7 @@ const animalSections: Partial<Record<string, KnowledgePageProps["sections"]>> = 
       ],
     },
     {
-      heading: "Career, compatibility, and 2026 themes for Dragon",
+      heading: "Career, compatibility, and 2026–2027 themes for Dragon",
       content: (
         <>
           <p>
@@ -1334,6 +1398,17 @@ const animalSections: Partial<Record<string, KnowledgePageProps["sections"]>> = 
             This is generally a favorable dynamic, though the full effect depends on the Day Master
             and the complete chart.
           </p>
+          <p>
+            For 2027 (Year of the Fire Goat, Ding-Wei), starting{" "}
+            {formatLongDate(getZodiacYearDates(2027).lunarNewYear)}, there is no direct clash or
+            combination between Chen and Wei; both are Earth branches, with Ding Yin Fire on the
+            stem feeding Earth. Whether that added Earth helps or weighs on a Dragon depends on the
+            Day Master and rest of the chart. See the{" "}
+            <Link href="/chinese-zodiac/2027-forecast" className={linkClass}>
+              2027 Chinese zodiac forecast
+            </Link>{" "}
+            for all 12 signs.
+          </p>
         </>
       ),
     },
@@ -1357,21 +1432,28 @@ const animalSections: Partial<Record<string, KnowledgePageProps["sections"]>> = 
             {formatLongDate(getZodiacYearDates(2036).lunarNewYear)}.
           </p>
           {animalYearDatesTable(animals.find((animal) => animal.slug === "dragon")!)}
-          <h3 id="dragon-age-table" className="scroll-mt-28">Dragon year age chart: ages reached in 2026</h3>
+          <h3 id="dragon-age-table" className="scroll-mt-28">Dragon year age chart: ages reached in 2026 and 2027</h3>
           <p>
-            Subtract the Gregorian birth year from 2026 to find the age reached on the birthday
-            that year. Before that birthday, subtract one more. This is birthday-based age,
-            not traditional nominal age (sui).
+            Subtract the Gregorian birth year from 2026 or 2027 to find the age reached on that
+            year&rsquo;s birthday. Before that birthday, subtract one more. This is birthday-based
+            age, not traditional nominal age (sui).
           </p>
-          <div className="overflow-x-auto" role="region" aria-label="Dragon birth years and ages in 2026" tabIndex={0}>
+          <div className="overflow-x-auto" role="region" aria-label="Dragon birth years and ages in 2026 and 2027" tabIndex={0}>
             <table className="w-full border-collapse text-sm">
-              <caption className="text-left">Gregorian birth year and age on the 2026 birthday</caption>
-              <thead><tr><th scope="col" className="py-2 text-left">Birth year</th><th scope="col" className="py-2 text-left">Turns in 2026</th></tr></thead>
+              <caption className="text-left">Gregorian birth year and age on the 2026 and 2027 birthdays</caption>
+              <thead>
+                <tr>
+                  <th scope="col" className="py-2 text-left">Birth year</th>
+                  <th scope="col" className="py-2 text-left">Turns in 2026</th>
+                  <th scope="col" className="py-2 text-left">Turns in 2027</th>
+                </tr>
+              </thead>
               <tbody>
                 {[2024, 2012, 2000, 1988, 1976, 1964, 1952, 1940].map((year) => (
                   <tr key={year} className="border-ink-200 border-b dark:border-white/10">
                     <th scope="row" className="py-2 text-left font-normal">{year}</th>
                     <td className="py-2">{2026 - year}</td>
+                    <td className="py-2">{2027 - year}</td>
                   </tr>
                 ))}
               </tbody>
@@ -1379,9 +1461,9 @@ const animalSections: Partial<Record<string, KnowledgePageProps["sections"]>> = 
           </div>
           <p>
             The animal sign and age require separate checks. Someone born on January 10, 2025
-            is still in the 2024 Dragon lunar year but turns 1 in 2026, not 2. Someone born on
-            January 10, 2024 turns 2 in 2026 but belongs to the preceding Rabbit lunar year.
-            Use the exact date spans above before assigning a sign.
+            is still in the 2024 Dragon lunar year and turns 1 in 2026 or 2 in 2027. Someone born
+            on January 10, 2024 turns 2 in 2026 or 3 in 2027, yet belongs to the preceding Rabbit
+            lunar year. Use the exact date spans above before assigning a sign.
           </p>
           <p className="mt-4">
             The element modifier changes how the Dragon year expresses its energy. A Water Dragon
@@ -1481,14 +1563,14 @@ const animalSections: Partial<Record<string, KnowledgePageProps["sections"]>> = 
               </span>
             </Link>
             <Link
-              href="/chinese-zodiac/2026-forecast"
+              href="/chinese-zodiac/2027-forecast"
               className="group border-ink-200 hover:border-brand-primary hover:shadow-ink-950/5 rounded-lg border bg-white p-4 transition hover:shadow-lg dark:border-white/10 dark:bg-white/5"
             >
               <span className="text-ink-950 dark:text-paper block text-sm font-semibold">
-                Read 2026 Dragon context
+                Read 2027 Dragon context
               </span>
               <span className="text-ink-600 dark:text-ink-300 mt-2 block text-sm leading-6">
-                Place Dragon themes inside the Fire Horse year overview.
+                Place Dragon themes inside the Fire Goat year overview.
               </span>
             </Link>
           </div>
@@ -1514,8 +1596,12 @@ const animalTitleOverrides: Partial<Record<string, string>> = {
 const animalDescriptionOverrides: Partial<Record<string, string>> = {
   ...horseGoatDescriptionOverrides,
   ...sevenAnimalDescriptionOverrides,
+  rat:
+    "Every Rat year with exact Lunar New Year and Li Chun dates, Jan/Feb birth cutoffs, five elements, 2027 ages, compatibility, and the 2027 Fire Goat outlook.",
+  tiger:
+    "Every Tiger year with exact Lunar New Year and Li Chun dates, Jan/Feb birth cutoffs, five elements, 2027 ages, compatibility, and the 2027 Fire Goat outlook.",
   dragon:
-    "Every Dragon year from 1940 to 2036 with exact Lunar New Year start and end dates, Li Chun boundaries, 2026 ages, five elements, traits, and compatibility.",
+    "Every Dragon year from 1940 to 2036 with exact Lunar New Year start and end dates, Li Chun boundaries, 2026–2027 ages, five elements, traits, and compatibility.",
 };
 
 const animalDirectAnswerOverrides: Partial<Record<string, string>> = {
@@ -1525,13 +1611,14 @@ const animalDirectAnswerOverrides: Partial<Record<string, string>> = {
     `Dragon years are 1940, 1952, 1964, 1976, 1988, 2000, 2012, and 2024; the next Year of the Dragon is 2036. The most recent Dragon year ran from ${formatLongDate(getZodiacYearDates(2024).lunarNewYear)} to ${formatLongDate(getZodiacYearDates(2024).lastDay)}, and the next begins on ${formatLongDate(getZodiacYearDates(2036).lunarNewYear)}. Dragon is the fifth Chinese zodiac sign and corresponds to the Chen (辰) Earthly Branch; each occurrence adds one of the Five Elements.`,
 };
 
-// Rat, Tiger and Dragon: celebrity name lists removed on 2026-10-21.
+// Rat, Tiger and Dragon: celebrity name lists removed on 2026-10-21;
+// 2027 age tables and Fire Goat notes added 2026-12-20.
 const animalDateModifiedOverrides: Partial<Record<string, string>> = {
-  rat: "2026-10-21",
-  tiger: "2026-10-21",
-  dragon: "2026-11-07",
-  horse: horseGoatDateModified,
-  goat: horseGoatDateModified,
+  rat: "2026-12-20",
+  tiger: "2026-12-20",
+  dragon: "2026-12-20",
+  horse: horseGoatDateModifiedBySlug.horse,
+  goat: horseGoatDateModifiedBySlug.goat,
   ...Object.fromEntries(SEVEN_ANIMAL_SLUGS.map((slug) => [slug, sevenAnimalDateModified])),
 };
 
@@ -1753,9 +1840,9 @@ const animalPages = animals.map((animal) =>
               description: "Place the Dragon inside the 12-animal cycle, its elements, and the year-boundary rules.",
             },
             {
-              title: "2026 Chinese Zodiac Forecast",
-              href: "/chinese-zodiac/2026-forecast",
-              description: "See how the Fire Horse year is commonly read before applying it to a full personal chart.",
+              title: "2027 Chinese Zodiac Forecast",
+              href: "/chinese-zodiac/2027-forecast",
+              description: "See how the Fire Goat year is commonly read before applying it to a full personal chart.",
             },
           ]
         : undefined,
@@ -2244,9 +2331,9 @@ const forecast2026 = buildPage({
 const forecast2027 = buildPage({
   slug: "2027-forecast",
   path: "/chinese-zodiac/2027-forecast",
-  title: "2027 Chinese Zodiac Forecast: Year of the Fire Goat for All 12 Signs",
+  title: "2027 Chinese Zodiac Forecast: Year of the Fire Goat (All 12 Signs)",
   description:
-    "2027 is the Year of the Fire Goat (Ding-Wei), starting February 6, 2027. Dates, the signs that clash with Tai Sui, and a 2027 note for each of the 12 animals.",
+    "2027 Chinese zodiac forecast for the Year of the Fire Goat (Ding-Wei): exact Lunar New Year and Li Chun dates, Tai Sui clash signs, and 2027 outlook for all 12 signs.",
   entityName: "2027 Chinese Zodiac Forecast",
   entityType: "DefinedTerm",
   subtitle: "Fire Goat year dates, Tai Sui signs, and a branch-based note for every sign.",
@@ -2257,7 +2344,7 @@ const forecast2027 = buildPage({
     description: "",
     url: "",
     datePublished: "2026-11-17",
-    dateModified: "2026-11-17",
+    dateModified: "2026-12-20",
   },
   stats: [
     { value: "2027", label: "Forecast year", description: "Ding-Wei, the Fire Goat year." },
@@ -2283,7 +2370,32 @@ const forecast2027 = buildPage({
   sections: forecast2027Sections,
   faqs: forecast2027Faqs,
   relatedLinks: zodiacLinks,
-  cta: cta("Check your compatibility for 2027"),
+  nextSteps: [
+    {
+      title: "Year of the Goat (2027 Fire Goat)",
+      href: "/chinese-zodiac/goat",
+      description: "Check Goat years, element types, 2027 ages, and compatibility with all 12 signs.",
+    },
+    {
+      title: "Free Bazi Calculator",
+      href: "/tools/bazi-calculator",
+      description: "Check how the 2027 Ding-Wei pillar interacts with your Day Master and luck pillar.",
+    },
+    {
+      title: "Zodiac Compatibility Calculator",
+      href: "/tools/zodiac-compatibility",
+      description: "Compare any two animal signs across harmony pairs, triads, and clashes.",
+    },
+  ],
+  nextStepsTracking: { source: "forecast_2027_next_steps" },
+  cta: cta("See how the 2027 Fire Goat affects your full Bazi chart", {
+    description:
+      "Your year sign is only one of four pillars. Check your Day Master, month branch, and luck pillar in the free Bazi calculator to personalize the 2027 Ding-Wei forecast.",
+    href: "/tools/bazi-calculator",
+    label: "Check your 2027 Bazi chart",
+    tracking: { source: "forecast_2027_primary_cta" },
+    placement: "after-first-section",
+  }),
 });
 
 // ── Year-specific zodiac pages ──────────────────────────────────────────

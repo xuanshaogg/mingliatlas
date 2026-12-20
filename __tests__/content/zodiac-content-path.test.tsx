@@ -40,9 +40,31 @@ describe("zodiac content-to-tool path", () => {
     expect(page.data.nextSteps?.map((link) => link.href)).toEqual([
       "/bazi/earthly-branches",
       "/chinese-zodiac",
-      "/chinese-zodiac/2026-forecast",
+      "/chinese-zodiac/2027-forecast",
     ]);
     expect(page.data.nextStepsTracking).toEqual({ source: "dragon_next_steps" });
+    expect(markup.match(/data-content-role="next-step"/g)).toHaveLength(3);
+    expect(markup.match(/data-content-role="primary-content-cta"/g)).toHaveLength(1);
+    const ctaIndex = markup.indexOf('data-content-role="primary-content-cta"');
+    expect(ctaIndex).toBeGreaterThan(markup.indexOf('id="article-section-1"'));
+    expect(ctaIndex).toBeLessThan(markup.indexOf('id="article-section-2"'));
+  });
+
+  it("gives the 2027 forecast page an after-first-section Bazi CTA and three next steps", () => {
+    const page = pageAt("/chinese-zodiac/2027-forecast");
+    const markup = renderToStaticMarkup(createElement(KnowledgePage, page.data));
+
+    expect(page.data.cta).toMatchObject({
+      href: "/tools/bazi-calculator",
+      tracking: { source: "forecast_2027_primary_cta" },
+      placement: "after-first-section",
+    });
+    expect(page.data.nextSteps?.map((link) => link.href)).toEqual([
+      "/chinese-zodiac/goat",
+      "/tools/bazi-calculator",
+      "/tools/zodiac-compatibility",
+    ]);
+    expect(page.data.nextStepsTracking).toEqual({ source: "forecast_2027_next_steps" });
     expect(markup.match(/data-content-role="next-step"/g)).toHaveLength(3);
     expect(markup.match(/data-content-role="primary-content-cta"/g)).toHaveLength(1);
     const ctaIndex = markup.indexOf('data-content-role="primary-content-cta"');
