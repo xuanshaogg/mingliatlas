@@ -458,8 +458,9 @@ const snake: Guide = {
 const MONKEY_YEARS = [1932, 1944, 1956, 1968, 1980, 1992, 2004, 2016];
 
 const monkey: Guide = {
-  title: "Year of the Monkey: Years List & Next Monkey Year (2028)",
-  description: `The next Year of the Monkey is 2028, an Earth Monkey year from ${formatLongDate(d(2028).lunarNewYear)}. All Monkey years 1932–2028 with dates, elements, ages in 2027, and compatibility.`,
+  title: "Year of the Monkey Years List (1932–2028): Exact Dates & Ages",
+  description:
+    "Every Year of the Monkey from 1932 to 2028 with exact Lunar New Year and Li Chun dates, Jan/Feb birth cutoffs, five elements, 2027 ages, and 2028 outlook.",
   directAnswer: `Monkey years are 1932, 1944, 1956, 1968, 1980, 1992, 2004, and 2016; the next Year of the Monkey is 2028, an Earth Monkey (Wu-Shen, 戊申) year running from ${span(2028)}. The most recent was the 2016 Fire Monkey year. The Monkey is the ninth sign and corresponds to the Shen (申) Earthly Branch, Yang Metal at the start of autumn.`,
   sections: [
     {
@@ -569,8 +570,9 @@ const monkey: Guide = {
 const ROOSTER_YEARS = [1933, 1945, 1957, 1969, 1981, 1993, 2005, 2017];
 
 const rooster: Guide = {
-  title: "Year of the Rooster: Years List, Ages & Next Year (2029)",
-  description: `Rooster years: 1945, 1957, 1969, 1981, 1993, 2005, 2017; next is 2029 (from ${formatLongDate(d(2029).lunarNewYear)}). Exact dates, elements, ages in 2027, and compatibility.`,
+  title: "Year of the Rooster Years List (1933–2029): Exact Dates & Ages",
+  description:
+    "Every Year of the Rooster from 1933 to 2029 with exact Lunar New Year and Li Chun dates, Jan/Feb birth cutoffs, five elements, 2027 ages, and compatibility.",
   directAnswer: `Rooster years are 1933, 1945, 1957, 1969, 1981, 1993, 2005, and 2017; the next Year of the Rooster is 2029, an Earth Rooster year starting ${formatLongDate(d(2029).lunarNewYear)}. The most recent, a Fire Rooster (Ding-You, 丁酉) year, ran from ${span(2017)}. The Rooster is the tenth sign and corresponds to the You (酉) Earthly Branch, pure Yin Metal in mid-autumn.`,
   sections: [
     {

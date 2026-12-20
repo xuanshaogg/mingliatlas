@@ -1821,6 +1821,12 @@ const animalPages = animals.map((animal) =>
         description: `The ${animal.branch} branch behind the ${animal.name} sign — hidden stems, season, and direction.`,
       },
       {
+        title: "What Is Bazi? (Four Pillars of Destiny)",
+        href: "/bazi/what-is-bazi",
+        description:
+          "Learn how Bazi (Four Pillars of Destiny) expands a single zodiac year sign into eight characters.",
+      },
+      {
         title: "Bazi Overview",
         href: "/bazi",
         description: "Go beyond the year animal with a Four Pillars chart.",
