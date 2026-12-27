@@ -38,7 +38,7 @@ function wordCount(value: string): number {
 describe("indexing policy", () => {
   it("keeps the indexable registry unique and backed by published routes", () => {
     const publishedPaths = new Set(publishedSitePages.map((page) => page.href));
-    expect(INDEXABLE_PATHS).toHaveLength(51);
+    expect(INDEXABLE_PATHS).toHaveLength(63);
     expect(new Set(INDEXABLE_PATHS).size).toBe(INDEXABLE_PATHS.length);
     for (const path of INDEXABLE_PATHS) expect(publishedPaths.has(path), path).toBe(true);
   });
@@ -144,7 +144,7 @@ describe("indexing policy", () => {
     expect(forecast2027?.title).toBe(
       "2027 Chinese Zodiac Forecast: Year of the Fire Goat (All 12 Signs)"
     );
-    expect(forecast2027?.data.schema.dateModified).toBe("2026-12-20");
+    expect(forecast2027?.data.schema.dateModified).toBe("2026-12-26");
     expect(forecast2027?.data.cta.placement).toBe("after-first-section");
 
     const monkey = allZodiacPages.find((page) => page.path === "/chinese-zodiac/monkey");

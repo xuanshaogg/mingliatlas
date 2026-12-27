@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import type { KnowledgePageProps } from "@/components/templates/KnowledgePage";
 import type { FAQ } from "@/components/shared/FAQSection";
@@ -13,6 +14,7 @@ import {
   horseGoatTitleOverrides,
 } from "./horse-goat-guides";
 import { forecast2027DirectAnswer, forecast2027Faqs, forecast2027Sections } from "./forecast-2027";
+import { SIGN_FORECASTS_2027, signSections, type SignForecast } from "./forecast-2027-signs";
 import {
   sevenAnimalDateModified,
   sevenAnimalDescriptionOverrides,
@@ -868,6 +870,22 @@ const overview = buildPage({
               </tbody>
             </table>
           </div>
+          <p>
+            The next year begins on {formatLongDate(getZodiacYearDates(2027).lunarNewYear)}. The{" "}
+            <Link href="/chinese-zodiac/2027-forecast" className={linkClass}>
+              2027 Fire Goat forecast
+            </Link>{" "}
+            covers dates and Tai Sui signs, with a page for each animal:{" "}
+            {animals.map((animal, index) => (
+              <Fragment key={animal.slug}>
+                {index ? ", " : null}
+                <Link href={`/chinese-zodiac/2027-forecast/${animal.slug}`} className={linkClass}>
+                  {animal.name}
+                </Link>
+              </Fragment>
+            ))}
+            .
+          </p>
         </>
       ),
     },
@@ -1144,7 +1162,11 @@ const animalSections: Partial<Record<string, KnowledgePageProps["sections"]>> = 
             <Link href="/chinese-zodiac/2027-forecast" className={linkClass}>
               2027 Chinese zodiac forecast
             </Link>{" "}
-            for Tai Sui context and all 12 signs.
+            for Tai Sui context and all 12 signs. For work, money, love, and month-by-month notes, read the{" "}
+            <Link href="/chinese-zodiac/2027-forecast/rat" className={linkClass}>
+              Rat 2027 forecast
+            </Link>
+            .
           </p>
           <h3 id="rat-age-table" className="scroll-mt-28">
             Rat year age chart: ages reached in 2027
@@ -1271,7 +1293,11 @@ const animalSections: Partial<Record<string, KnowledgePageProps["sections"]>> = 
             <Link href="/chinese-zodiac/2027-forecast" className={linkClass}>
               2027 Chinese zodiac forecast
             </Link>{" "}
-            for all 12 signs.
+            for all 12 signs. For work, money, love, and month-by-month notes, read the{" "}
+            <Link href="/chinese-zodiac/2027-forecast/tiger" className={linkClass}>
+              Tiger 2027 forecast
+            </Link>
+            .
           </p>
           <h3 id="tiger-age-table" className="scroll-mt-28">
             Tiger year age chart: ages reached in 2027
@@ -1407,7 +1433,11 @@ const animalSections: Partial<Record<string, KnowledgePageProps["sections"]>> = 
             <Link href="/chinese-zodiac/2027-forecast" className={linkClass}>
               2027 Chinese zodiac forecast
             </Link>{" "}
-            for all 12 signs.
+            for all 12 signs. For work, money, love, and month-by-month notes, read the{" "}
+            <Link href="/chinese-zodiac/2027-forecast/dragon" className={linkClass}>
+              Dragon 2027 forecast
+            </Link>
+            .
           </p>
         </>
       ),
@@ -1563,14 +1593,14 @@ const animalSections: Partial<Record<string, KnowledgePageProps["sections"]>> = 
               </span>
             </Link>
             <Link
-              href="/chinese-zodiac/2027-forecast"
+              href="/chinese-zodiac/2027-forecast/dragon"
               className="group border-ink-200 hover:border-brand-primary hover:shadow-ink-950/5 rounded-lg border bg-white p-4 transition hover:shadow-lg dark:border-white/10 dark:bg-white/5"
             >
               <span className="text-ink-950 dark:text-paper block text-sm font-semibold">
-                Read 2027 Dragon context
+                Read the Dragon 2027 forecast
               </span>
               <span className="text-ink-600 dark:text-ink-300 mt-2 block text-sm leading-6">
-                Place Dragon themes inside the Fire Goat year overview.
+                Career, love, birth-year notes, and key months in the Fire Goat year.
               </span>
             </Link>
           </div>
@@ -1798,6 +1828,11 @@ const animalPages = animals.map((animal) =>
     sections: withYearDatesSection(animal, animalSections[animal.slug] ?? genericAnimalSections(animal)),
     faqs: animal.slug === "dragon" ? faqs(animal) : [...faqs(animal), animalYearDatesFaq(animal)],
     relatedLinks: [
+      {
+        title: `${animal.name} 2027 Forecast`,
+        href: `/chinese-zodiac/2027-forecast/${animal.slug}`,
+        description: `Fire Goat year notes for the ${animal.name}: work, money, love, birth years, and key months.`,
+      },
       ...siblingAnimalLinks(animal),
       ...indexingRecoveryLinks,
       {
@@ -2350,7 +2385,7 @@ const forecast2027 = buildPage({
     description: "",
     url: "",
     datePublished: "2026-11-17",
-    dateModified: "2026-12-20",
+    dateModified: "2026-12-26",
   },
   stats: [
     { value: "2027", label: "Forecast year", description: "Ding-Wei, the Fire Goat year." },
@@ -2402,6 +2437,97 @@ const forecast2027 = buildPage({
     tracking: { source: "forecast_2027_primary_cta" },
     placement: "after-first-section",
   }),
+});
+
+// ── Per-sign 2027 forecast pages ─────────────────────────────────────────
+
+// The outlooks that name each sign's 2027 annual stars (in Chinese).
+const HK01_OUTLOOKS = [
+  { slugs: ["pig", "rat", "ox", "tiger"], url: "https://global.hk01.com/%E5%BC%80%E7%BD%90/60390008/%E5%B1%9E%E7%8C%AA-%E9%BC%A0-%E7%89%9B-%E8%99%8E2027%E7%BE%8A%E5%B9%B4%E8%BF%90%E7%A8%8B%E8%BF%90%E5%8A%BF-%E5%B1%9E%E7%8C%AA%E5%A4%9A%E5%AE%98%E9%9D%9E-%E5%B1%9E%E7%89%9B%E6%9C%89%E5%A4%A7%E7%A0%B4%E8%B4%A2" },
+  { slugs: ["rabbit", "dragon", "snake", "horse"], url: "https://global.hk01.com/%E5%BC%80%E7%BD%90/60390010/%E5%B1%9E%E5%85%94-%E9%BE%99-%E8%9B%87-%E9%A9%AC2027%E7%BE%8A%E5%B9%B4%E8%BF%90%E7%A8%8B%E8%BF%90%E5%8A%BF-%E5%B1%9E%E9%A9%AC%E6%98%93%E5%88%86%E6%89%8B-%E5%B1%9E%E5%85%94%E6%98%93%E8%A7%81%E8%A1%80" },
+  { slugs: ["goat", "monkey", "rooster", "dog"], url: "https://global.hk01.com/%E5%BC%80%E7%BD%90/60390007/%E5%B1%9E%E7%BE%8A-%E7%8C%B4-%E9%B8%A1-%E7%8B%972027%E7%BE%8A%E5%B9%B4%E8%BF%90%E7%A8%8B%E8%BF%90%E5%8A%BF-%E5%B1%9E%E7%BE%8A%E7%8A%AF%E5%A4%AA%E5%B2%81-%E5%B1%9E%E7%8C%B4%E6%98%93%E6%9C%89%E5%A9%9A%E5%A4%96%E6%83%85" },
+];
+
+function signForecastLink(sign: SignForecast) {
+  return {
+    title: `${sign.animal} 2027 Forecast`,
+    href: `/chinese-zodiac/2027-forecast/${sign.slug}`,
+    description: sign.subtitle,
+  };
+}
+
+const signForecastPages = SIGN_FORECASTS_2027.map((sign, index) => {
+  const path = `/chinese-zodiac/2027-forecast/${sign.slug}`;
+  const count = SIGN_FORECASTS_2027.length;
+  return buildPage({
+    slug: `2027-forecast/${sign.slug}`,
+    path,
+    title: sign.title,
+    description: sign.description,
+    entityName: `${sign.animal} 2027 Forecast`,
+    entityType: "Article",
+    subtitle: sign.subtitle,
+    directAnswer: sign.directAnswer,
+    breadcrumbs: [
+      { label: "Home", href: "/" },
+      { label: "Chinese Zodiac", href: "/chinese-zodiac" },
+      { label: "2027 Forecast", href: "/chinese-zodiac/2027-forecast" },
+      { label: sign.animal, href: path },
+    ],
+    schema: {
+      headline: "",
+      description: "",
+      url: "",
+      datePublished: "2026-12-26",
+      dateModified: "2026-12-26",
+    },
+    stats: sign.stats,
+    citations: [
+      {
+        label: "《三命通会》(San Ming Tong Hui, Ming Dynasty)",
+        source: "Classical source for the branch combinations, triads, clashes, harms, and punishments used here.",
+      },
+      {
+        label: "HK01 (香港01): 2027 Goat year outlooks",
+        source: `Chinese-language almanac outlook listing the annual stars of the ${sign.animal} in 2027.`,
+        url: HK01_OUTLOOKS.find((outlook) => outlook.slugs.includes(sign.slug))!.url,
+      },
+      {
+        label: "Hong Kong Observatory: Gregorian-Lunar Calendar Conversion",
+        source: "Official conversion tables for checking Lunar New Year dates.",
+        url: "https://www.hko.gov.hk/en/gts/time/conversion.htm",
+      },
+    ],
+    sections: signSections(sign),
+    faqs: sign.faqs,
+    relatedLinks: [
+      {
+        title: `Year of the ${sign.animal}`,
+        href: `/chinese-zodiac/${sign.slug}`,
+        description: `All ${sign.animal} years with exact dates, element types, traits, and compatibility.`,
+      },
+      {
+        title: "2027 Forecast: All 12 Signs",
+        href: "/chinese-zodiac/2027-forecast",
+        description: "Fire Goat year dates, the Tai Sui list, and a note for every sign.",
+      },
+      signForecastLink(SIGN_FORECASTS_2027[(index + count - 1) % count]),
+      signForecastLink(SIGN_FORECASTS_2027[(index + 1) % count]),
+      {
+        title: "Zodiac Compatibility Calculator",
+        href: "/tools/zodiac-compatibility",
+        description: `Compare the ${sign.animal} with any other sign.`,
+      },
+    ],
+    cta: cta(`Go beyond the ${sign.animal} year sign`, {
+      description:
+        "Your year animal is one of four pillars. Enter your birth date and time to see how Ding-Wei meets your own Day Master and branches.",
+      href: "/tools/bazi-calculator",
+      label: "Check your free Bazi chart",
+      tracking: { source: "forecast_2027_sign_primary_cta" },
+      placement: "after-first-section",
+    }),
+  });
 });
 
 // ── Year-specific zodiac pages ──────────────────────────────────────────
@@ -2891,7 +3017,7 @@ const yearPages: ZodiacContentPage[] = [
   ),
 ];
 
-export const allZodiacPages = [overview, ...animalPages, compatibility, forecast2026, forecast2027, ...yearPages];
+export const allZodiacPages = [overview, ...animalPages, compatibility, forecast2026, forecast2027, ...signForecastPages, ...yearPages];
 
 export function getZodiacPage(slug: string): ZodiacContentPage | undefined {
   return allZodiacPages.find((page) => page.slug === slug);
