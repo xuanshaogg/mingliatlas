@@ -173,7 +173,11 @@ export const horseGoatSections: Record<string, KnowledgePageProps["sections"]> =
             <Link href="/chinese-zodiac/2027-forecast" className={linkClass}>
               2027 Chinese zodiac forecast
             </Link>{" "}
-            for all 12 signs.
+            for all 12 signs. For work, money, love, and month-by-month notes, read the{" "}
+            <Link href="/chinese-zodiac/2027-forecast/horse" className={linkClass}>
+              Horse 2027 forecast
+            </Link>
+            .
           </p>
           <h3 id="horse-age-table" className="scroll-mt-28">
             Horse year age chart: ages reached in 2026 and 2027
@@ -307,7 +311,11 @@ export const horseGoatSections: Record<string, KnowledgePageProps["sections"]> =
             <Link href="/chinese-zodiac/2027-forecast" className={linkClass}>
               2027 Chinese zodiac forecast
             </Link>{" "}
-            has a note for every sign.
+            has a note for every sign. For work, money, love, and month-by-month notes, read the{" "}
+            <Link href="/chinese-zodiac/2027-forecast/goat" className={linkClass}>
+              Goat 2027 forecast
+            </Link>
+            .
           </p>
           <h3 id="goat-age-table" className="scroll-mt-28">
             Goat year age chart: ages reached in 2027

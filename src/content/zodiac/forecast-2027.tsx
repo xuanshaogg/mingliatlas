@@ -197,7 +197,12 @@ export const forecast2027Sections: KnowledgePageProps["sections"] = [
                   </th>
                   <td className="py-3 pr-4 align-top">{sign.years}</td>
                   <td className="py-3 pr-4 align-top">{relationTo(sign.animal, "Goat")}</td>
-                  <td className="py-3 align-top">{sign.note}</td>
+                  <td className="py-3 align-top">
+                    {sign.note}{" "}
+                    <Link href={`/chinese-zodiac/2027-forecast/${sign.slug}`} className={linkClass}>
+                      Full {sign.animal} 2027 forecast
+                    </Link>
+                  </td>
                 </tr>
               ))}
             </tbody>

@@ -26,7 +26,9 @@ const sectionGlyphs: Record<string, string> = {
 };
 
 export function pageGlyph(pathname: string): string | undefined {
-  const [section, slug] = pathname.split("/").filter(Boolean);
+  const [section, ...rest] = pathname.split("/").filter(Boolean);
+  // "/chinese-zodiac/2027-forecast/rat" uses the sign's glyph too.
+  const slug = rest[0] === "2027-forecast" && rest[1] ? rest[1] : rest[0];
   if (!section) return undefined;
   if (section === "chinese-zodiac" && slug && zodiacGlyphs[slug]) return zodiacGlyphs[slug];
   return sectionGlyphs[section];

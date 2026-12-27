@@ -91,6 +91,19 @@ const forecastLink = (
   </Link>
 );
 
+/** Closing sentence of each 2027 paragraph: the sign's own forecast page. */
+function signForecast(slug: string, animal: string) {
+  return (
+    <>
+      For work, money, love, and month-by-month notes, read the{" "}
+      <Link href={`/chinese-zodiac/2027-forecast/${slug}`} className={linkClass}>
+        {animal} 2027 forecast
+      </Link>
+      .
+    </>
+  );
+}
+
 const baziLink = (
   <Link href="/tools/bazi-calculator" className={linkClass}>
     full Bazi chart
@@ -162,7 +175,8 @@ const ox: Guide = {
             strongest of the traditional Tai Sui warnings and is usually read as a year of movement:
             job or home changes, renegotiated commitments, and a reason to avoid rushed decisions.
             In 2026 the Fire Horse year is a six-harm (Chou-Wu) year for the Ox. The {forecastLink}{" "}
-            compares how all twelve signs meet the Goat year.
+            compares how all twelve signs meet the Goat year.{" "}
+            {signForecast("ox", "Ox")}
           </p>
           {ageTableBlock("ox", "Ox", OX_YEARS)}
         </>
@@ -277,7 +291,8 @@ const rabbit: Guide = {
             <strong>The 2027 Fire Goat year is one of the Rabbit’s easier years.</strong> Mao and Wei
             belong to the same Wood triad (Hai-Mao-Wei), so the annual branch supports rather than
             confronts the Rabbit. In 2026 the Fire Horse branch has no traditional pairing with Mao.
-            The {forecastLink} has notes for every sign.
+            The {forecastLink} has notes for every sign.{" "}
+            {signForecast("rabbit", "Rabbit")}
           </p>
           {ageTableBlock("rabbit", "Rabbit", RABBIT_YEARS)}
         </>
@@ -389,7 +404,8 @@ const snake: Guide = {
             combination, clash, or harm with Si. Si, Wu, and Wei do form the southern Fire seasonal
             group (巳午未), so the 2026 Horse and 2027 Goat years complete a Fire set the Snake
             belongs to; many writers read that as a period of visibility. The {forecastLink} covers
-            the other signs.
+            the other signs.{" "}
+            {signForecast("snake", "Snake")}
           </p>
           {ageTableBlock("snake", "Snake", SNAKE_YEARS)}
         </>
@@ -500,7 +516,8 @@ const monkey: Guide = {
             <strong>2027 is a neutral year for the Monkey.</strong> The Goat branch Wei has no
             traditional pair with Shen, so the year is usually read as a run-up to the Monkey’s own
             year. 2028 is a <em>ben ming nian</em> (本命年) for every Monkey, traditionally met with
-            red clothing or accessories. The {forecastLink} covers all twelve signs.
+            red clothing or accessories. The {forecastLink} covers all twelve signs.{" "}
+            {signForecast("monkey", "Monkey")}
           </p>
           {ageTableBlock("monkey", "Monkey", MONKEY_YEARS)}
         </>
@@ -613,7 +630,8 @@ const rooster: Guide = {
             traditional pair with You, and in the Five Element cycle Wei’s Earth produces Metal, so
             many writers read the year as quietly supportive. You also meets itself in a
             self-punishment (酉酉自刑), which matters most in a Rooster’s own year, 2029. The{" "}
-            {forecastLink} has notes for every sign.
+            {forecastLink} has notes for every sign.{" "}
+            {signForecast("rooster", "Rooster")}
           </p>
           {ageTableBlock("rooster", "Rooster", ROOSTER_YEARS)}
         </>
@@ -722,7 +740,8 @@ const dog: Guide = {
             shares the Dog’s Fire triad. In 2027 the Goat branch Wei completes the Chou-Xu-Wei
             punishment group with the Dog, which almanacs list as xing tai sui (刑太岁). It is read as
             a caution about contracts, disputes, and paperwork rather than a bad-luck sentence. The{" "}
-            {forecastLink} explains how each sign meets the Goat year.
+            {forecastLink} explains how each sign meets the Goat year.{" "}
+            {signForecast("dog", "Dog")}
           </p>
           {ageTableBlock("dog", "Dog", DOG_YEARS)}
         </>
@@ -831,7 +850,8 @@ const pig: Guide = {
           <p>
             <strong>The 2027 Fire Goat year is supportive for the Pig.</strong> Hai and Wei belong to
             the same Hai-Mao-Wei Wood triad. In 2026 the Fire Horse branch has no traditional pair
-            with Hai. The {forecastLink} has notes for every sign.
+            with Hai. The {forecastLink} has notes for every sign.{" "}
+            {signForecast("pig", "Pig")}
           </p>
           {ageTableBlock("pig", "Pig", PIG_YEARS)}
         </>
